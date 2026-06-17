@@ -1,0 +1,13 @@
+streamlit>=1.35.0
+python-dotenv>=1.0.0
+
+# Azure SDKs
+azure-storage-blob>=12.20.0
+openai>=1.30.0
+
+# Azure AI Content Understanding REST API
+requests>=2.31.0
+
+# Utilities
+Pillow>=10.0.0
+PyMuPDF>=1.24.0
