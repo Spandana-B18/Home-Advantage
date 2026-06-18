@@ -15,6 +15,8 @@ from config import settings
 from config.settings import load_business_rules, load_fields_config
 from utils.logger import rotate_log
 
+ALLOWED_BLOB_CONTAINERS = ["contract-documents", "input-documents"]
+
 # ── Page config ───────────────────────────────────────────────────────────────
 st.set_page_config(
     page_title="Document Field Extractor",
@@ -81,7 +83,16 @@ tab_blob, = st.tabs([" Blob Storage"])  # tab_upload commented out
 
 # ── Tab 1: Blob Storage ───────────────────────────────────────────────────────
 with tab_blob:
-    CONTAINERS = blob_client.list_containers()
+    available_containers = set(blob_client.list_containers())
+    CONTAINERS = [
+        container
+        for container in ALLOWED_BLOB_CONTAINERS
+        if container in available_containers
+    ]
+
+    if not CONTAINERS:
+        st.warning("No allowed document containers found.")
+        st.stop()
 
     selected_container = st.selectbox("Select container:", options=CONTAINERS)
 
