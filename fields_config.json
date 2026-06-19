@@ -83,7 +83,7 @@
     {
       "name": "CoBrokeBrokerage",
       "type": "string",
-      "description": "The name of the real estate brokerage or company the co-broke agent works for. This may appear as: brokerage, firm, company, real estate company, selling office, listing office, cooperating broker, or office name near the co-broke agent's information."
+      "description": "The name of the real estate brokerage or company that the co-broke agent works for. The co-broke agent is the agent on the OPPOSITE side of the transaction from HomeAdvantage's agent. If HomeAdvantage represents the buyer's side, the co-broke agent is the seller's agent (and this is their brokerage); if HomeAdvantage represents the seller's side, the co-broke agent is the buyer's agent (and this is their brokerage). May appear as: brokerage, firm, company, real estate company, selling office, listing office, cooperating broker, or office name near the co-broke agent's information."
     },
     {
       "name": "CustomerName1",
