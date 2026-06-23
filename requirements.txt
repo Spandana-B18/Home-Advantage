@@ -1,0 +1,17 @@
+streamlit>=1.35.0
+python-dotenv>=1.0.0
+
+# Azure SDKs
+azure-storage-blob>=12.20.0
+openai>=1.30.0
+
+# Azure AI Content Understanding REST API
+requests>=2.31.0
+
+# Workstream 2 — Property Search (Azure SQL)
+pyodbc>=5.0.0      # ODBC driver bridge for Azure SQL / SQL Server
+pandas>=2.0.0      # DataFrame display in Streamlit results table
+
+# Utilities
+Pillow>=10.0.0
+PyMuPDF>=1.24.0

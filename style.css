@@ -1,0 +1,122 @@
+/* HomeAdvantage — brand color tokens
+   --ha-navy:       #1B3A6B
+   --ha-blue:       #4A90C4
+   --ha-blue-light: #EAF2F9
+   --ha-border:     #C5DCEE
+*/
+
+/* ── Layout: remove top whitespace ───────────────────────────── */
+#root > div:nth-child(1) > div > div > div > div > section > div {
+    padding-top: 0rem !important;
+}
+.block-container {
+    padding-top: 0rem !important;
+    margin-top: 0rem !important;
+}
+[data-testid="stHeader"]  { display: none !important; }
+[data-testid="stToolbar"] { display: none !important; }
+
+/* ── 1. Header bar ────────────────────────────────────────────── */
+div[data-testid="stAppViewContainer"] > section.main {
+    background-color: #ffffff;
+}
+div[data-testid="stHeader"] {
+    background-color: #1B3A6B !important;
+}
+
+/* ── 2. Tab / nav bar ─────────────────────────────────────────── */
+[data-testid="stTabs"] [data-baseweb="tab-list"] {
+    background-color: #EAF2F9 !important;
+    border-bottom: 2px solid #C5DCEE !important;
+}
+[data-testid="stTabs"] [data-baseweb="tab"] {
+    color: #1B3A6B !important;
+}
+[data-testid="stTabs"] [data-baseweb="tab"][aria-selected="true"] {
+    color: #1B3A6B !important;
+    border-bottom: 3px solid #4A90C4 !important;
+}
+[data-testid="stTabs"] [data-baseweb="tab-highlight"] {
+    background-color: #4A90C4 !important;
+}
+
+/* ── 3. Dropdowns ─────────────────────────────────────────────── */
+[data-testid="stSelectbox"] > div > div {
+    border: 0.5px solid #C5DCEE !important;
+    border-radius: 6px !important;
+}
+[data-testid="stSelectbox"] > div > div:focus-within {
+    box-shadow: 0 0 0 3px rgba(74, 144, 196, 0.12) !important;
+    border-color: #4A90C4 !important;
+}
+[data-testid="stSelectbox"] svg {
+    fill: #4A90C4 !important;
+}
+
+/* ── 4. Primary button (Load Document / Process Document) ─────── */
+[data-testid="stButton"] > button[kind="primary"],
+[data-testid="stButton"] > button {
+    background-color: #1B3A6B !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 6px !important;
+}
+[data-testid="stButton"] > button:hover {
+    background-color: #152f5a !important;
+    color: #ffffff !important;
+}
+
+/* ── 5. Secondary / ghost buttons ────────────────────────────── */
+[data-testid="stButton"] > button[kind="secondary"] {
+    background-color: transparent !important;
+    border: 0.5px solid #C5DCEE !important;
+    color: #1B3A6B !important;
+    border-radius: 6px !important;
+}
+[data-testid="stButton"] > button[kind="secondary"]:hover {
+    background-color: #EAF2F9 !important;
+}
+
+/* ── Download button: match info bar style ───────────────────── */
+[data-testid="stDownloadButton"] > button {
+    background-color: #EAF2F9 !important;
+    color: #1B3A6B !important;
+    border: 0.5px solid #C5DCEE !important;
+    border-radius: 6px !important;
+}
+[data-testid="stDownloadButton"] > button:hover {
+    background-color: #d6eaf5 !important;
+    color: #1B3A6B !important;
+}
+
+/* ── 6. Status / info bars ────────────────────────────────────── */
+[data-testid="stInfo"] {
+    background-color: #EAF2F9 !important;
+    border: 0.5px solid #C5DCEE !important;
+    color: #1B3A6B !important;
+}
+[data-testid="stInfo"] svg {
+    fill: #4A90C4 !important;
+    color: #4A90C4 !important;
+}
+[data-testid="stSuccess"],
+[data-testid="stSuccess"] > div,
+[data-testid="stSuccess"] p,
+div[class*="stAlert"][data-baseweb="notification"] {
+    background-color: #EAF2F9 !important;
+    border: 0.5px solid #C5DCEE !important;
+    color: #1B3A6B !important;
+}
+[data-testid="stSuccess"] svg {
+    fill: #4A90C4 !important;
+    color: #4A90C4 !important;
+}
+
+/* ── 7. Section headings ──────────────────────────────────────── */
+[data-testid="stSubheader"] h2,
+h2,
+h3 {
+    color: #4A90C4 !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}

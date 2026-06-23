@@ -1,0 +1,158 @@
+{
+  "extraction_fields": [
+    {
+      "name": "OpenEscrowDate",
+      "type": "date",
+      "description": "The date the transaction/escrow/contract was opened or mutually accepted. This may appear as: escrow open date, contract date, acceptance date, mutual acceptance date, agreement date, effective date, ratification date, binding agreement date, or the date the Purchase and Sale Agreement was signed/executed. Normalize to ISO 8601 format YYYY-MM-DDT00:00:00.IMPORTANT: On NWMLS Listing Input Sheets (MLS Form 1), 'Listing Date' is NOT the open escrow date — it is the date the listing was activated. Mark as not_present for listing forms."
+    },
+    {
+      "name": "CloseOfEscrowDate",
+      "type": "date",
+      "description": "The date the transaction is expected to close or settle.  Normalize to ISO 8601 format YYYY-MM-DDT00:00:00."
+    },
+    {
+      "name": "InspectionEndDate",
+      "type": "date",
+      "description": "The final date of the buyer's inspection, due diligence, feasibility, investigation, or property evaluation contingency. Extract only dates that relate to the buyer's right to inspect, investigate, evaluate, object to, approve, or terminate based on the condition, suitability, feasibility, environmental review, sewer/septic review, HOA review, or similar property-related due diligence. Common labels include: Inspection Deadline, Inspection Period End, Inspection Contingency Expiration, Due Diligence Deadline, Feasibility Period End, Buyer Investigation Period, Inspection Objection Deadline, Feasibility Contingency, or Inspection Removal Date. Do NOT use closing dates, escrow dates, mutual acceptance dates, financing deadlines, loan application deadlines, appraisal deadlines, title review periods, earnest money deadlines, seller response deadlines, buyer property sale contingency dates, bump periods, contingency periods related to sale of another property, or any non-inspection contingency. If no inspection/due diligence/feasibility-related date is present, return null. Normalize to ISO 8601 format YYYY-MM-DDT00:00:00."
+    },
+    {
+      "name": "SalesPrice",
+      "type": "number",
+      "description": "The total agreed-upon price the buyer will pay for the property. This may appear as: purchase price, sales price, offer price, contract price, total consideration, agreed price, offer amount, or simply as a dollar amount next to the property description at the top of the agreement. Return as a plain number with no $ or commas.On NWMLS Listing Input Sheets, this appears as 'Listing Price'. Do NOT map 'Listing Date' to OpenEscrowDate."
+    },
+    {
+      "name": "EarnestMoneyDeposit",
+      "type": "number",
+      "description": "The upfront deposit the buyer provides to show good faith. This may appear as: earnest money, earnest money deposit, EMD, good faith deposit, initial deposit, deposit amount, escrow deposit, hand money, or binder deposit. Return as a plain number with no $ or commas."
+    },
+    {
+      "name": "ClientCredit",
+      "type": "number",
+      "description": "Any dollar amount credited back to the buyer at closing. This may appear as: seller credit, buyer credit, closing cost credit, seller concession, seller contribution, repair credit, allowance, credit toward closing costs, or credit to buyer. Return as a plain number with no $ or commas."
+    },
+    {
+      "name": "MLSName",
+      "type": "string",
+      "description": "The name of the Multiple Listing Service organization associated with this transaction or document. Often appears in the document header, footer, or copyright notice. Examples: Northwest Multiple Listing Service, California Regional MLS, Bright MLS, REcolorado, FMLS. Look anywhere on the document including headers, footers, watermarks, and copyright lines."
+    },
+    {
+      "name": "MLSListingId",
+      "type": "string",
+      "description": "The unique identifier assigned to this property listing by the MLS. This may appear as: MLS#, MLS number, listing number, listing ID, MLS ID, property ID, or a standalone number near the property address. Return as a string."
+    },
+    {
+      "name": "MLSFee",
+      "type": "number",
+      "description": "The commission percentage offered to the cooperating/buyer's agent through the MLS. This may appear as: selling office commission, co-broke fee, co-op fee, buyer agent commission, BAC, selling agent commission, cooperating broker commission, or a percentage listed next to the agent/broker compensation section. Return as a plain decimal number (e.g. 2.5 for 2.5%)."
+    },
+    {
+      "name": "PropertyAddress",
+      "type": "string",
+      "description": "The street number and street name of the property being sold. Exclude city, state, and zip. This is usually the most prominently displayed address on the document and may appear near the top under labels like: property address, subject property, property location, premises, legal address, or simply 'Address'. Return only the street portion."
+    },
+    {
+      "name": "PropertyCity",
+      "type": "string",
+      "description": "The city where the property is located. Usually appears alongside the property address. May be labeled: city, municipality, town, or just be part of the address line."
+    },
+    {
+      "name": "PropertyState",
+      "type": "string",
+      "description": "The US state where the property is located. Return as a two-letter abbreviation (e.g. WA, CA, TX, FL). Usually appears with the property address."
+    },
+    {
+      "name": "PropertyZip",
+      "type": "string",
+      "description": "The ZIP or postal code of the property. Usually appears at the end of the property address. May be labeled: zip, zip code, postal code. Return as a string to preserve any leading zeros."
+    },
+    {
+      "name": "CoBrokeAgentName",
+      "type": "string",
+      "description": "The full name of the real estate agent on the OPPOSITE side of the transaction from HomeAdvantage's agent. If HomeAdvantage's agent represents the buyer, this is the seller's/listing agent. If HomeAdvantage's agent represents the seller, this is the buyer's agent. This may be labeled: listing agent, selling agent, buyer's agent, seller's agent, cooperating agent, co-broke agent, other agent, representing agent, or simply 'Agent' on the side HomeAdvantage does not represent. Look in agent/broker information sections, signature blocks, and addenda. On NWMLS Listing Input Sheets, the Co-Broker field refers to an internal co-listing broker, NOT an opposing agent. Mark CoBrokeAgentName and all CoBroke* fields as not_present for listing forms."
+    },
+    {
+      "name": "CoBrokeAgentEmail",
+      "type": "string",
+      "description": "The email address of the co-broke agent (the agent on the other side of the transaction from HomeAdvantage). May appear near the agent's name, in contact info sections, or signature blocks."
+    },
+    {
+      "name": "CoBrokeAgentPhone",
+      "type": "string",
+      "description": "The phone number of the co-broke agent (the agent on the other side of the transaction from HomeAdvantage). May appear as office phone, cell, direct, or mobile near the agent's name or contact info. Normalize to NNN-NNN-NNNN format."
+    },
+    {
+      "name": "CoBrokeBrokerage",
+      "type": "string",
+      "description": "The name of the real estate brokerage or company that the co-broke agent works for. The co-broke agent is the agent on the OPPOSITE side of the transaction from HomeAdvantage's agent. If HomeAdvantage represents the buyer's side, the co-broke agent is the seller's agent (and this is their brokerage); if HomeAdvantage represents the seller's side, the co-broke agent is the buyer's agent (and this is their brokerage). May appear as: brokerage, firm, company, real estate company, selling office, listing office, cooperating broker, or office name near the co-broke agent's information."
+    },
+    {
+      "name": "CustomerName1",
+      "type": "string",
+      "description": "The full legal name of the PRIMARY person on the OTHER side of the transaction from HomeAdvantage's agent. If HomeAdvantage represents the seller's agent, this is the buyer. If HomeAdvantage represents the buyer's agent, this is the seller. May appear as: buyer, purchaser, seller, vendor, grantor, grantee, client name, or simply as a name on the signature line of the opposing party. Look in the parties section at the top of the agreement and in signature blocks."
+    },
+    {
+      "name": "CustomerName2",
+      "type": "string",
+      "description": "The full legal name of the SECONDARY person on the other side of the transaction (e.g. co-buyer, co-seller, spouse, or joint tenant). Same logic as CustomerName1 — the other party from HomeAdvantage's side. May appear as second buyer, co-buyer, and/or, or a second name on the same signature line. Return null if only one person is on that side."
+    },
+    {
+      "name": "Lender",
+      "type": "string",
+      "description": "The name of the bank, credit union, or mortgage company providing the loan for this transaction. May appear as: lender, mortgage lender, bank, financial institution, mortgage company, lending institution, loan provider, or creditor. Also look in financing addenda and loan commitment letters. Return null if the transaction is cash or no lender is named."
+    },
+    {
+      "name": "LoanOfficerName",
+      "type": "string",
+      "description": "The full name of the individual loan officer or mortgage broker handling the loan. May appear as: loan officer, mortgage officer, loan originator, MLO, mortgage consultant, lending agent, or banker. Look in financing addenda and contact info sections. Return null if not found."
+    },
+    {
+      "name": "LoanOfficerEmail",
+      "type": "string",
+      "description": "The email address of the loan officer. May appear near the loan officer's name in contact info or financing sections. Return null if not found."
+    },
+    {
+      "name": "LoanOfficerPhone",
+      "type": "string",
+      "description": "The phone number of the loan officer. May appear near the loan officer's name as office, cell, direct, or mobile. Normalize to NNN-NNN-NNNN format. Return null if not found."
+    },
+    {
+      "name": "FinancingType",
+      "type": "string",
+      "description": "The type of loan or financing method being used. May appear as: loan type, financing type, type of financing, method of payment, or indicated by checkboxes next to options. Common values: Conventional, FHA, VA, Cash, USDA, Jumbo, ARM, Bridge, Hard Money, Seller Financing, Land Contract. If checkboxes are used, identify which is checked/selected. Normalize to the closest standard term where possible."
+    },
+    {
+      "name": "EscrowCompany",
+      "type": "string",
+      "description": "The name of the company handling the escrow, title, or closing for this transaction. May appear as: escrow company, title company, closing company, settlement company, title agent, closing attorney, settlement agent, or simply 'escrow' followed by a company name. Look throughout the document including addenda and contact info sections.On NWMLS Listing Input Sheets, this appears as 'Title Company'."
+    },
+    {
+      "name": "EscrowAgentName",
+      "type": "string",
+      "description": "The full name of the individual escrow officer, title officer, or closing agent handling this transaction. May appear as: escrow officer, escrow agent, title officer, closing agent, settlement agent, or closer. Look in escrow/title company sections and contact info. Return null if not found."
+    },
+    {
+      "name": "EscrowAgentEmail",
+      "type": "string",
+      "description": "The email address of the escrow or title officer. May appear near the escrow agent's name or in closing/title company contact sections. Return null if not found."
+    },
+    {
+      "name": "EscrowAgentPhone",
+      "type": "string",
+      "description": "The phone number of the escrow or title officer. May appear near their name as office, direct, or main. Normalize to NNN-NNN-NNNN format. Return null if not found."
+    }
+  ],
+  "business_rules": [
+    "CoBrokeAgent is ALWAYS the agent from the opposite side of the transaction from HomeAdvantage's agent. Never return HomeAdvantage's own agent as the CoBrokeAgent.",
+    "CustomerName1 and CustomerName2 are ALWAYS the buyer(s) or seller(s) on the side opposite to HomeAdvantage's agent. Never return HomeAdvantage's own client as the customer.",
+    "Dates must be normalized to ISO 8601 format: YYYY-MM-DDT00:00:00. If only a month and day are present, infer the year from context (e.g. other dates in the document).",
+    "Monetary values (SalesPrice, EarnestMoneyDeposit, ClientCredit) must be plain numbers — no $ symbol, no commas, no text.",
+    "MLSFee must be a plain decimal number representing a percentage (e.g. 2.5 for 2.5%, not 0.025).",
+    "MLSListingId and PropertyZip must be returned as strings to preserve leading zeros.",
+    "Phone numbers must be normalized to NNN-NNN-NNNN format where possible.",
+    "If a field cannot be found anywhere in the document, return null. Do NOT guess, infer, or fabricate values.",
+    "Different state forms and document types use different terminology for the same fields. Be flexible — look for the concept, not just the exact label.",
+    "A transaction document may be a packet of multiple forms (e.g. Purchase & Sale Agreement + Financing Addendum + Agency Disclosure). Extract fields from ALL pages and ALL sections of the provided text.",
+    "FinancingType should be normalized to the closest standard term: Conventional, FHA, VA, Cash, USDA, Jumbo. If a checkbox format is used, identify which option is checked or marked.",
+    "If the same field appears multiple times (e.g. closing date referenced in both the main agreement and an addendum), prefer the value in the most recently dated or most specific document section."
+  ]
+}
